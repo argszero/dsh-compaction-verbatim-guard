@@ -1,0 +1,14 @@
+# The @argszero/dsh-compaction-verbatim-guard bundle patch.
+#
+# A compaction replaces the span it shadows with one summarized user message.
+# What the person actually typed survives inside that summary only as far as
+# the summarizer chooses to carry it, and the next compaction paraphrases the
+# first paraphrase.
+#
+# This plugin needs no configuration: it listens for the end of a compaction,
+# reads the span that compaction dropped, and appends the person's own messages
+# from it unchanged. Mounted, it starts working at the next compaction.
+
+- insert:
+    - id: compaction-verbatim-guard
+      name: '@argszero/dsh-compaction-verbatim-guard'
